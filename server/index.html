@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Monitor soil moisture, soil temperature and light in GrowLab.">
+<title>GrowLab | Plant Monitoring</title>
+<style>
+:root{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#203e33;background:#f3f6f4;--green:#17664b;--dark:#133d2e;--muted:#687c72;--line:#dce5df;--mint:#e8f3eb}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0}button,input,select,a{font:inherit}a{color:inherit;text-decoration:none}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #69ac8c;outline-offset:3px}
+.topbar{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5}.top-inner{max-width:1480px;margin:auto;padding:17px 32px;display:flex;align-items:center;gap:36px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:750;letter-spacing:1px}.brand svg{width:29px;height:29px;color:#b6dbb9}.topbar nav{display:flex;gap:26px;font-size:14px}.topbar nav a{color:#cadfd0}.topbar nav a:hover{color:#fff}.top-end{margin-left:auto;font-size:14px;color:#d4e6d9;display:flex;gap:10px;align-items:center}.mode{border:1px solid #ffffff35;border-radius:6px;padding:3px 9px;font-size:13px}
+main{max-width:1480px;margin:auto;padding:30px 32px 32px}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{color:var(--green);font-size:14px;font-weight:650;letter-spacing:1px;margin-bottom:5px}h1{font-size:32px;line-height:1.3;letter-spacing:-.8px;margin:0 0 9px}h2{font-size:19px;line-height:1.4;margin:0}p{margin:0}.sub,.muted{color:var(--muted)}.sub{font-size:15px}.connection-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px}.pill{font-size:13px;padding:6px 11px;background:#e7ede9;color:#5a6f63;border:1px solid #dce6df;border-radius:30px;white-space:nowrap}.pill.online{background:#e0f2e5;color:#22613e;border-color:#c9e4d1}
+.monitor{min-width:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:19px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #103c2003}.card{padding:21px 20px 17px;min-height:176px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:14px;font-weight:600}.sensor-icon{width:31px;height:31px;background:var(--mint);color:var(--green);border-radius:9px;display:grid;place-items:center}.sensor-icon svg{width:19px;height:19px}.value{font-size:36px;line-height:1.2;font-weight:700;letter-spacing:-1px;margin:20px 0 10px;color:var(--dark)}.unit{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:4px}.card-note{font-size:13px;color:var(--muted)}.panel{padding:23px 24px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.heading-note{font-size:13px;color:var(--muted);margin-top:4px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn,select,input[type=datetime-local]{border:1px solid var(--line);border-radius:8px;background:#fff;color:#335543;padding:8px 11px;font-size:14px}.btn:hover{background:#f0f6f1}select{padding-right:27px;max-width:100%}.export{background:#e9f3ed;color:#236044;border-color:#d5e6da}.live-check{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--muted)}input[type=checkbox]{accent-color:var(--green)}
+.chart-wrap{height:270px;position:relative}#chart{width:100%;height:270px;display:block}.chart-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #edf1ee;margin-top:12px;padding-top:15px;font-size:13px;color:var(--muted);flex-wrap:wrap}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#2d8560;margin-right:7px}.readings-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:15px 2px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}#tip.error{color:#b43e31}#collection{font-size:14px;padding:12px 15px;background:#eef3ed;border-radius:9px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:left;padding:12px 11px;border-bottom:1px solid #edf1ee}th{color:var(--muted);font-size:13px;font-weight:500;background:#f8faf8}tbody tr:last-child td{border-bottom:0}.empty{padding:30px;text-align:center;color:var(--muted)}
+.history-panel{margin-top:22px}.history-tools{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:18px}.history-tools label{font-size:13px;color:var(--muted);display:grid;gap:5px}.history-tools input{min-width:185px}.history-table{max-height:420px;overflow:auto;border:1px solid #e6ece7;border-radius:10px}.history-table th{position:sticky;top:0}.pagination{display:flex;align-items:center;gap:10px;margin-top:17px}.pagination .muted{margin-left:auto;font-size:13px}footer{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;margin-top:22px;flex-wrap:wrap}.footer-links{display:flex;gap:16px}footer a{text-decoration:underline;text-underline-offset:3px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1450px){.value{font-size:42px}.card{min-height:185px}}@media(max-width:1080px){.card{padding:17px 14px}.value{font-size:29px}.card-head{font-size:13px}.sensor-icon{width:27px;height:27px}.panel{padding:20px}.top-inner{gap:26px}.panel-heading{align-items:flex-start;flex-wrap:wrap}.topbar nav{gap:16px}}@media(max-width:850px){.intro{flex-direction:column;gap:8px}.connection-line{padding-top:0}.cards{gap:12px}.value{font-size:35px}.top-inner{padding:15px 22px}main{padding:23px 22px}.top-end .top-note{display:none}}@media(max-width:570px){.topbar nav{display:none}.top-inner{padding:14px 17px}.brand{font-size:18px}.top-end{font-size:12px}main{padding:23px 16px}h1{font-size:27px}.sub{font-size:14px}.cards{grid-template-columns:1fr;gap:10px}.card{padding:15px 17px;min-height:0;display:grid;grid-template-columns:1fr auto;gap:4px 13px;align-items:center}.card-head{font-size:14px}.sensor-icon{display:none}.value{grid-column:2;grid-row:1/3;margin:0;font-size:31px}.card-note{grid-column:1;font-size:12px}.panel{padding:19px 17px}.chart-wrap,#chart{height:240px}.toolbar{gap:7px}.toolbar .live-check{width:100%}.panel-heading{gap:12px}table{font-size:13px}.history-tools label{flex:1;min-width:140px}.history-tools input{min-width:0;width:100%;font-size:13px}.pagination{flex-wrap:wrap}.pagination .muted{width:100%;margin:0}.history-panel{margin-top:18px}}
+.care-panel{padding:20px 23px;margin-bottom:19px}.care-panel h2{margin:0}.care-states{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.care-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#f0f5f1;border-radius:6px;font-size:13px}.care-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#84948b}.care-chip[data-color="green"]::before{background:#28895e}.care-chip[data-color="red"]::before{background:#bc4436}.care-chip[data-color="blue"]::before{background:#3779b8}#careAdvice{font-size:17px;font-weight:650;line-height:1.55;margin:8px 0}#carePump{margin:7px 0 0;line-height:1.55}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a class="brand" href="/" aria-label="GrowLab home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 28V15M16 21C4 22 4 9 4 6c10 0 14 6 12 15Zm0-6C15 6 22 3 29 3c0 9-4 15-13 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>GROWLAB</a><nav aria-label="Main navigation"><a href="#monitor">Live monitoring</a><a href="#historySection">History</a></nav><div class="top-end"><span class="top-note">Plant monitoring</span><span class="mode">USB monitoring</span></div></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Peace lily</div><h1>Plant Monitoring</h1><p class="sub">Track soil moisture, soil temperature and light.</p></div><div class="connection-line"><span id="online" class="pill">Connecting to sensors</span></div></div>
+<div class="monitor" id="monitor">
+<div id="cards" class="cards" aria-live="polite"><div class="card"><div class="card-head">Soil moisture</div><div class="value">—</div><div class="card-note">Waiting for readings</div></div><div class="card"><div class="card-head">Soil temperature</div><div class="value">—</div><div class="card-note">Waiting for readings</div></div><div class="card"><div class="card-head">Light</div><div class="value">—</div><div class="card-note">Waiting for readings</div></div></div>
+<section class="panel care-panel" aria-labelledby="careHeading">
+ <div class="panel-heading"><h2 id="careHeading">Care recommendations</h2><span id="careSource" class="muted">Waiting for data</span></div>
+ <div id="careStates" class="care-states"></div>
+ <p id="careAdvice" role="status">Waiting for a fresh set of sensor readings.</p>
+ <p id="carePump" class="muted"></p>
+</section>
+<section class="panel" aria-labelledby="trendHeading"><div class="panel-heading"><div><h2 id="trendHeading">Sensor trends</h2><p class="heading-note" id="chartScope">Latest 300 readings</p></div><div class="toolbar"><label class="visually-hidden" for="metric">Select a metric</label><select id="metric"><option value="soil_raw">Soil moisture · ADC</option><option value="temperature_c">Soil temperature · °C</option><option value="light_raw">Light level · ADC</option><option value="light_lux_estimate">Estimated light · lx</option></select></div></div><div class="chart-wrap"><canvas id="chart" role="img" aria-label="Historical trend for the selected sensor"></canvas></div><div class="chart-footer"><span><i class="dot" aria-hidden="true"></i><span id="chartLegend">Soil moisture · ADC</span></span><span id="chartSummary">Waiting for valid readings</span></div></section>
+<div class="readings-meta"><span id="tip" role="status">Connecting to the monitoring service…</span><span id="count"></span></div><p id="collection" role="status" hidden></p>
+</div>
+<section class="panel history-panel" id="historySection" aria-labelledby="historyHeading"><div class="panel-heading"><div><h2 id="historyHeading">Measurement history</h2><p class="heading-note">Times use your local time zone. Up to 300 readings per page.</p></div><div class="toolbar"><label class="visually-hidden" for="device">Select a device</label><select id="device"><option value="">All devices</option></select><label class="live-check"><input id="live" type="checkbox" checked>Refresh every 3 seconds</label><button class="btn" id="refresh">Refresh now</button><a class="btn export" href="/api/export.xlsx" download="readings.xlsx">Export all to Excel</a></div></div>
+<div class="history-tools"><label>Start time<input id="from" type="datetime-local"></label><label>End time<input id="to" type="datetime-local"></label><button class="btn" id="search">Search</button><button class="btn" id="reset">Reset</button></div>
+<div class="history-table"><table><thead><tr><th>Recorded at</th><th>Device</th><th>Soil (ADC)</th><th>Soil temperature (°C)</th><th>Light (ADC)</th><th>Estimated light (lx)</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">Waiting for readings</td></tr></tbody></table></div>
+<div class="pagination"><button class="btn" id="older">Earlier readings</button><button class="btn" id="latest">Back to latest</button><span class="muted" id="totalCount"></span></div></section>
+<footer><div><span id="sync">Checking Excel sync status</span><br>Higher soil ADC readings indicate drier soil.</div><div class="footer-links"><a href="#monitor">Live monitoring</a></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=value=>value==null||!Number.isFinite(Number(value))?'—':Number.isInteger(Number(value))?String(value):Number(value).toFixed(1);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let records=[],before='',loading=null;
+const icons={
+soil:'<path d="M12 3c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+temperature:'<path d="M9 14.8V5a3 3 0 0 1 6 0v9.8a5 5 0 1 1-6 0Z"/><path d="M12 8v9m0 0v2"/>',
+light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'
+};
+function renderCards(latest){
+ const lux=latest?.light_lux_estimate;
+ const cards=[['soil','Soil moisture',fmt(latest?.soil_raw),'ADC','Higher values mean drier soil · A1'],['temperature','Soil temperature',fmt(latest?.temperature_c),'°C','Root-zone temperature · DS18B20'],['light',lux==null?'Light level':'Estimated light',(lux==null?'':'≈')+fmt(lux??latest?.light_raw),lux==null?'ADC':'lx','Raw reading '+fmt(latest?.light_raw)+' ADC']];
+ $('cards').innerHTML=cards.map(v=>'<article class="card"><div class="card-head">'+esc(v[1])+'<span class="sensor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[v[0]]+'</svg></span></div><div class="value">'+esc(v[2])+'<span class="unit">'+esc(v[3])+'</span></div><div class="card-note">'+esc(v[4])+'</div></article>').join('');
+}
+async function readJson(url){const response=await fetch(url,{signal:AbortSignal.timeout(5000),cache:'no-store'});if(!response.ok)throw Error('Server returned HTTP '+response.status);return response.json();}
+function renderCare(care){
+ const age=care?(Date.now()-Date.parse(care.received_at))/1000:Infinity;
+ const wifi=care?.source==='wifi';
+ document.querySelector('.mode').textContent=wifi?'Wi-Fi automatic watering':'USB monitoring';
+ $('careSource').textContent=wifi?'Arduino via Wi-Fi':'Sensor readings';
+ if(age>=20){
+  $('careStates').replaceChildren();
+  $('careAdvice').textContent='Waiting for fresh sensor readings.';
+  $('carePump').textContent=wifi?'Waiting for a watering status update.':'';
+  return;
+ }
+ const states=[
+  ['Soil moisture',care.soil,[['Too dry','red'],['Normal','green'],['Too wet','blue']]],
+  ['Soil temperature',care.temperature,[['Too cold','blue'],['Normal','green'],['Too warm','red']]],
+  ['Light',care.light,[['Insufficient','red'],['Sufficient','green']]]
+ ];
+ $('careStates').replaceChildren(...states.map(([sensor,state,labels])=>{
+  const chip=document.createElement('span'), [label,color]=(state===null?null:labels[state])||['Unknown',''];
+  chip.className='care-chip';
+  chip.dataset.color=color;
+  chip.textContent=sensor+' '+label;
+  return chip;
+ }));
+ $('careAdvice').textContent=care.actions.join(' · ');
+ const phases={idle:'Automatic watering is on standby.',confirming:'Checking whether the soil stays too dry.',starting:'Starting a 5-second watering cycle.',cooldown:'Cooling down for 5 seconds.',sensor_fault:'Waiting for valid sensor readings.',driver_fault:'The pump stopped because the driver reported a fault.',session_limit:'Watering limit reached for this power cycle.',disabled:'Automatic watering is off.'};
+ const detail=care.last_run_ms>0?' Last run: '+(care.last_run_ms/1000).toFixed(1)+' s':'';
+ $('carePump').textContent=wifi?(phases[care.pump]||'Waiting for watering status.')+detail:'Automatic watering requires the Wi-Fi firmware.';
+}
+async function refreshDashboard(){
+ try{
+  const query=new URLSearchParams({limit:300,device:$('device').value});
+  if(before)query.set('before',before);
+  for(const field of ['from','to']){if($(field).value)query.set(field,new Date($(field).value).toISOString());}
+  if(query.get('from')&&query.get('to')&&query.get('from')>query.get('to'))throw Error('The start time must be before the end time.');
+  const liveQuery=new URLSearchParams({limit:1,device:$('device').value});
+  const careQuery=new URLSearchParams({device:$('device').value});
+  const results=await Promise.all([readJson('/api/readings?'+query),readJson('/api/status'),readJson('/api/readings?'+liveQuery),
+   readJson('/api/care?'+careQuery).catch(()=>({care:null}))]);
+  const data=results[0],status=results[1],latest=results[2].rows[0];
+  records=data.rows;
+  const selected=$('device').value;
+  $('device').innerHTML='<option value="">All devices</option>'+data.devices.map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join('');
+  $('device').value=selected;
+  renderCards(latest);
+  renderCare(results[3].care);
+  const age=latest?(Date.now()-Date.parse(latest.received_at))/1000:Infinity;
+  $('online').textContent=age<20?'Sensors online':'No recent readings';
+  $('online').className='pill'+(age<20?' online':'');
+  $('tip').className='';
+  $('tip').textContent=latest?'Last reading: '+new Date(latest.received_at).toLocaleString('en-GB'):'Waiting for Arduino readings.';
+  $('count').textContent='Readings shown: '+records.length.toLocaleString('en-GB');
+  $('totalCount').textContent=Number(status.total).toLocaleString('en-GB')+' readings saved';
+  $('chartScope').textContent=(before||query.get('from')||query.get('to')?'Filtered:':'Latest')+' '+records.length+' readings';
+  $('collection').hidden=age<20||!status.collection?.message;
+  $('collection').textContent='Check that the Arduino is powered and connected.';
+  const syncTime=status.excel?.last_success?new Date(status.excel.last_success).toLocaleString('en-GB'):'Pending';
+  $('sync').textContent=(status.excel?.last_success?'Excel last synced '+syncTime:'Waiting for the first Excel sync')+(status.excel?.error?' · Will retry':'');
+  $('rows').innerHTML=records.map(r=>'<tr>'+[new Date(r.received_at).toLocaleString('en-GB'),r.device_id,fmt(r.soil_raw),fmt(r.temperature_c),fmt(r.light_raw),fmt(r.light_lux_estimate)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6" class="empty">No readings match the current filters.</td></tr>';
+  $('older').disabled=!records.length;
+  draw();
+ }catch(error){renderCare(null);$('tip').textContent='Unable to load readings: '+error.message;$('tip').className='error';}
+}
+function load(){if(!loading)loading=refreshDashboard().finally(()=>{loading=null;});return loading;}
+function draw(){
+ const c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,scale=window.devicePixelRatio||1;
+ c.width=w*scale;c.height=h*scale;ctx.scale(scale,scale);ctx.clearRect(0,0,w,h);
+ const arr=[...records].reverse(),key=$('metric').value,vals=arr.map(r=>r[key]).filter(v=>v!=null&&Number.isFinite(v));
+ $('chartLegend').textContent=$('metric').selectedOptions[0].textContent;
+ ctx.font='12px system-ui';ctx.fillStyle='#728278';
+ if(!vals.length){const label='No readings for this metric';ctx.fillText(label,Math.max(8,(w-ctx.measureText(label).width)/2),h/2);$('chartSummary').textContent='No valid readings';return;}
+ let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.12,key==='temperature_c' ? 0.1 : 1);lo-=pad;hi+=pad;
+ const left=52,right=w-16,top=15,bottom=h-29,range=hi-lo;
+ for(let i=0;i<5;i++){const y=top+i*(bottom-top)/4;ctx.strokeStyle='#eaf0eb';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillStyle='#75847a';ctx.fillText((hi-i*range/4).toFixed(key==='temperature_c'?1:0),3,y+4);}
+ const first=Date.parse(arr[0].received_at),last=Date.parse(arr.at(-1).received_at),span=Math.max(1,last-first);
+ const x=r=>left+(Date.parse(r.received_at)-first)/span*(right-left),y=v=>bottom-(v-lo)/range*(bottom-top);
+ const segments=[];let segment=[],previous=null;
+ for(const r of arr){const t=Date.parse(r.received_at),v=r[key];if(v==null||!Number.isFinite(v)||(previous!==null&&t-previous>30000)){if(segment.length)segments.push(segment);segment=[];}if(v!=null&&Number.isFinite(v))segment.push([x(r),y(v)]);previous=t;}if(segment.length)segments.push(segment);
+ const gradient=ctx.createLinearGradient(0,top,0,bottom);gradient.addColorStop(0,'#4b9b7024');gradient.addColorStop(1,'#4b9b7001');
+ for(const points of segments){ctx.beginPath();ctx.moveTo(points[0][0],bottom);points.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(points.at(-1)[0],bottom);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle='#2a805a';ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();if(points.length===1){ctx.fillStyle='#2a805a';ctx.beginPath();ctx.arc(points[0][0],points[0][1],2.5,0,Math.PI*2);ctx.fill();}}
+ ctx.fillStyle='#75847a';ctx.fillText(new Date(first).toLocaleTimeString('en-GB'),left,h-6);const label=new Date(last).toLocaleTimeString('en-GB');ctx.fillText(label,Math.max(left,right-ctx.measureText(label).width),h-6);
+ $('chartSummary').textContent='Low '+fmt(Math.min(...vals))+' / High '+fmt(Math.max(...vals));
+}
+$('refresh').onclick=load;$('metric').onchange=draw;window.addEventListener('resize',draw);
+$('device').onchange=()=>{before='';load();};$('search').onclick=()=>{before='';load();};$('reset').onclick=()=>{$('from').value='';$('to').value='';before='';load();};
+$('older').onclick=()=>{before=records.at(-1)?.id||'';load();};$('latest').onclick=()=>{before='';$('from').value='';$('to').value='';load();};
+setInterval(()=>{if($('live').checked&&!document.hidden)load();},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+load();
+</script>
+</body></html>
